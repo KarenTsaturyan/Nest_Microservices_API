@@ -1,11 +1,25 @@
+import { DatabaseService, users } from '@app/database';
 import { KAFKA_SERVICE, KAFKA_TOPICS } from '@app/kafka';
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  OnModuleInit,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { ClientKafka } from '@nestjs/microservices';
+import { eq } from 'drizzle-orm';
 
+// "Login After Registration" Pattern
 @Injectable()
 export class AuthServiceService implements OnModuleInit {
   constructor(
     @Inject(KAFKA_SERVICE) private readonly kafkaClient: ClientKafka,
+    private readonly dbService: DatabaseService,
+    private readonly jwtService: JwtService,
   ) {}
 
   async onModuleInit() {
@@ -13,17 +27,94 @@ export class AuthServiceService implements OnModuleInit {
     await this.kafkaClient.connect();
   }
 
-  getHello(): string {
-    return 'Hello';
-  }
+  async register(email: string, password: string, name: string) {
+    const existingUser = await this.dbService.db
+      .select()
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
 
-  simulateUserRegistration(email: string) {
-    // publish event
+    if (existingUser.length > 0) {
+      throw new ConflictException('User already exists');
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const [user] = await this.dbService.db
+      .insert(users)
+      .values({
+        email,
+        password: hashedPassword,
+        name,
+      })
+      .returning();
+
     this.kafkaClient.emit(KAFKA_TOPICS.USER_REGISTERED, {
-      email,
-      timeStamp: new Date().toISOString(),
+      userId: user.id,
+      email: user.email,
+      timestamp: new Date().toISOString(),
     });
 
-    return { message: `User registered ${email}` };
+    return { message: 'User registered successfully', userId: user.id };
+  }
+
+  async login(email: string, password: string) {
+    const [user] = await this.dbService.db
+      .select()
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+
+    const token = this.jwtService.sign({ sub: user.id, email: user.email });
+
+    this.kafkaClient.emit(KAFKA_TOPICS.USER_LOGIN, {
+      userId: user.id,
+      timestamp: new Date().toISOString(),
+    });
+
+    return {
+      access_token: token,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
+    };
+  }
+
+  async getProfile(userId: string) {
+    const [user] = await this.dbService.db
+      .select({
+        id: users.id,
+        email: users.email,
+        name: users.name,
+        role: users.role,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
+    // const [user] = await this.dbService.db
+    //   .select()
+    //   .from(users)
+    //   .where(eq(users.id, userId))
+    //   .limit(1);
+
+    // return {
+    //   id: user.id,
+    //   email: user.email,
+    //   name: user.name,
+    //   role: user.role,
+    // };
   }
 }
