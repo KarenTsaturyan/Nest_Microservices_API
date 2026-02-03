@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AuthServiceModule } from './auth-service.module';
 import { ValidationPipe } from '@nestjs/common';
+import { SERVICES_PORTS } from '@app/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AuthServiceModule);
@@ -22,7 +23,7 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.port ?? 3000);
-  console.log(`AUTH_SERVICE PORT: ${process.env.PORT ?? 3000}`);
+  await app.listen(SERVICES_PORTS.AUTH_SERVICE);
+  console.log(`AUTH_SERVICE PORT: ${SERVICES_PORTS.AUTH_SERVICE}`);
 }
 bootstrap();
