@@ -15,6 +15,6 @@ async function bootstrap() {
   );
 
   await app.listen(SERVICES_PORTS.EVENTS_SERVICE);
-  console.log(`EVENT_SERVICE PORT: ${SERVICES_PORTS.AUTH_SERVICE}`);
+  console.log(`EVENT_SERVICE PORT: ${SERVICES_PORTS.EVENTS_SERVICE}`);
 }
 bootstrap();
