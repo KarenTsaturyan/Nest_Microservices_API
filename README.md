@@ -19,6 +19,17 @@ nest g lib [lib-name]
 
 ```
 
+# How to run
+Run services separately, the last one should be run api-gateway
+```bash
+docker compose -d up
+
+pnpm run start:dev api-gateway
+pnpm run start:dev auth-service
+pnpm run start:dev events-service
+pnpm run start:dev tickets-service
+pnpm run start:dev notifications-service
+```
 ## 📡 Message Broker (Kafka)
 
 This project uses **Apache Kafka** as the central nervous system for event-driven communication between services.
@@ -50,6 +61,17 @@ export type KafkaTopicValues = (typeof KAFKA_TOPICS)[keyof typeof KAFKA_TOPICS];
 ```
 # Drizzle
 
+When we update schema(ex.` create new schema)
+run`
 ``` 
 > npx drizzle-kit push
 ```
+
+# MailHOG 
+http://localhost:8025/
+
+When register use this email as test [ "email": "notification@example.com",] to get your email templates
+check mails here: http://localhost:8025/
+
+
+
