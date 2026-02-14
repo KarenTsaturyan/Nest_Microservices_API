@@ -193,7 +193,7 @@ export class TicketsServiceService implements OnModuleInit {
       .select({
         id: tickets.id,
         status: tickets.status,
-        eventId: events.id,
+        eventId: tickets.eventId,
         quantity: tickets.quantity,
       })
       .from(tickets)
@@ -210,7 +210,7 @@ export class TicketsServiceService implements OnModuleInit {
       .where(eq(events.id, ticket.eventId))
       .limit(1);
 
-    if (event.organizerId !== organizerId) {
+    if (!event || event.organizerId !== organizerId) {
       throw new ForbiddenException(
         'You are not authorized to check in this ticket',
       );
