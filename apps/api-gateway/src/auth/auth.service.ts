@@ -1,4 +1,4 @@
-import { SERVICES_PORTS } from '@app/common';
+import { AuthResponse, SERVICES_PORTS, UserProfileResponse } from '@app/common';
 import { HttpService } from '@nestjs/axios';
 import { HttpException, Injectable } from '@nestjs/common';
 import { firstValueFrom } from 'rxjs';
@@ -9,10 +9,17 @@ export class AuthService {
 
   constructor(private readonly httpservice: HttpService) {}
 
-  async register(data: { email: string; password: string; name: string }) {
+  async register(data: {
+    email: string;
+    password: string;
+    name: string;
+  }): Promise<UserProfileResponse> {
     try {
       const response = await firstValueFrom(
-        this.httpservice.post(`${this.authServiceUrl}/register`, data),
+        this.httpservice.post<UserProfileResponse>(
+          `${this.authServiceUrl}/register`,
+          data,
+        ),
       );
 
       return response.data;
@@ -21,10 +28,16 @@ export class AuthService {
     }
   }
 
-  async login(data: { email: string; password: string }) {
+  async login(data: {
+    email: string;
+    password: string;
+  }): Promise<AuthResponse> {
     try {
       const response = await firstValueFrom(
-        this.httpservice.post(`${this.authServiceUrl}/login`, data),
+        this.httpservice.post<AuthResponse>(
+          `${this.authServiceUrl}/login`,
+          data,
+        ),
       );
 
       return response.data;
@@ -33,14 +46,17 @@ export class AuthService {
     }
   }
 
-  async getProfile(token: string) {
+  async getProfile(token: string): Promise<UserProfileResponse> {
     try {
       const response = await firstValueFrom(
-        this.httpservice.get(`${this.authServiceUrl}/profile`, {
-          headers: {
-            Authorization: token,
+        this.httpservice.get<UserProfileResponse>(
+          `${this.authServiceUrl}/profile`,
+          {
+            headers: {
+              Authorization: token,
+            },
           },
-        }),
+        ),
       );
 
       return response.data;

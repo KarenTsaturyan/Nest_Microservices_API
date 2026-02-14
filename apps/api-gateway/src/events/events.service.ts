@@ -1,4 +1,9 @@
-import { SERVICES_PORTS } from '@app/common';
+import {
+  CreateEventDto,
+  EventResponse,
+  SERVICES_PORTS,
+  UpdateEventDto,
+} from '@app/common';
 import { HttpService } from '@nestjs/axios';
 import { HttpException, Injectable } from '@nestjs/common';
 import { firstValueFrom } from 'rxjs';
@@ -9,10 +14,14 @@ export class EventsService {
 
   constructor(private readonly httpservice: HttpService) {}
 
-  async create(data: object, userId: string, userRole: string) {
+  async create(
+    data: CreateEventDto,
+    userId: string,
+    userRole: string,
+  ): Promise<EventResponse> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.post(this.eventServiceUrl, data, {
+        this.httpservice.post<EventResponse>(this.eventServiceUrl, data, {
           headers: {
             'x-user-id': userId,
             'x-user-role': userRole,
@@ -26,10 +35,10 @@ export class EventsService {
     }
   }
 
-  async findAll() {
+  async findAll(): Promise<EventResponse[]> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.get(this.eventServiceUrl),
+        this.httpservice.get<EventResponse[]>(this.eventServiceUrl),
       );
 
       return res.data;
@@ -38,14 +47,17 @@ export class EventsService {
     }
   }
 
-  async findMyEvents(userId: string) {
+  async findMyEvents(userId: string): Promise<EventResponse[]> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.get(`${this.eventServiceUrl}/my-events`, {
-          headers: {
-            'x-user-id': userId,
+        this.httpservice.get<EventResponse[]>(
+          `${this.eventServiceUrl}/my-events`,
+          {
+            headers: {
+              'x-user-id': userId,
+            },
           },
-        }),
+        ),
       );
 
       return res.data;
@@ -54,10 +66,10 @@ export class EventsService {
     }
   }
 
-  async findOne(id: string) {
+  async findOne(id: string): Promise<EventResponse> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.get(`${this.eventServiceUrl}/${id}`),
+        this.httpservice.get<EventResponse>(`${this.eventServiceUrl}/${id}`),
       );
 
       return res.data;
@@ -66,15 +78,24 @@ export class EventsService {
     }
   }
 
-  async update(id: string, data: object, userId: string, userRole: string) {
+  async update(
+    id: string,
+    data: UpdateEventDto,
+    userId: string,
+    userRole: string,
+  ): Promise<EventResponse> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.put(`${this.eventServiceUrl}/${id}`, data, {
-          headers: {
-            'x-user-id': userId,
-            'x-user-role': userRole,
+        this.httpservice.put<EventResponse>(
+          `${this.eventServiceUrl}/${id}`,
+          data,
+          {
+            headers: {
+              'x-user-id': userId,
+              'x-user-role': userRole,
+            },
           },
-        }),
+        ),
       );
 
       return res.data;
@@ -83,10 +104,14 @@ export class EventsService {
     }
   }
 
-  async publish(id: string, userId: string, userRole: string) {
+  async publish(
+    id: string,
+    userId: string,
+    userRole: string,
+  ): Promise<EventResponse> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.post(
+        this.httpservice.post<EventResponse>(
           `${this.eventServiceUrl}/${id}/publish`,
           {}, // add later
           {
@@ -104,10 +129,14 @@ export class EventsService {
     }
   }
 
-  async cancel(id: string, userId: string, userRole: string) {
+  async cancel(
+    id: string,
+    userId: string,
+    userRole: string,
+  ): Promise<EventResponse> {
     try {
       const res = await firstValueFrom(
-        this.httpservice.post(
+        this.httpservice.post<EventResponse>(
           `${this.eventServiceUrl}/${id}/cancel`,
           {}, // add later
           {
