@@ -1,0 +1,586 @@
+{
+  "info": {
+    "_postman_id": "e42a2d30-e7fd-4c76-86a4-c8ef9e6d0e68",
+    "name": "NEST_MICROSERVICES",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "create",
+          "id": "1e7c34ab-0efb-4ed6-bde4-edf52eee01d9",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet NEW\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/events",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetEvents Public",
+          "id": "da47cd43-0ca4-422e-a5a2-d966dbcf5f27",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWI1ZWFjYi0yYzFmLTQzYWYtOTlkNy0xYTk4ZmUyYmY1YzgiLCJlbWFpbCI6IkhlbGxvMkBtYWlsLnJ1IiwiaWF0IjoxNzcwNzkyNzQyLCJleHAiOjE3NzA4NzkxNDJ9.lATa5k2salQ85c7TG13FUfAnxFCNJdlZgmMFINrFnEQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events"
+              ]
+            },
+            "description": "After creating event, you need to publish it, to see it here.  \nIf Cancelled you will not see it here"
+          },
+          "response": []
+        },
+        {
+          "name": "Publish",
+          "id": "e83a91cd-e78d-46f9-8b72-e3eba98b024d",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/f4e88c16-19da-4ce2-989f-93d0c39e8a4c/publish",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events",
+                "f4e88c16-19da-4ce2-989f-93d0c39e8a4c",
+                "publish"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateEvent",
+          "id": "42c7fcc3-9324-4e99-bd38-448ea588ab3f",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWI1ZWFjYi0yYzFmLTQzYWYtOTlkNy0xYTk4ZmUyYmY1YzgiLCJlbWFpbCI6IkhlbGxvMkBtYWlsLnJ1IiwiaWF0IjoxNzcwNzkyNzQyLCJleHAiOjE3NzA4NzkxNDJ9.lATa5k2salQ85c7TG13FUfAnxFCNJdlZgmMFINrFnEQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"NEW Tech\",\r\n    \"capacity\": 150\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/ab691dfe-b079-4ed6-98d9-1ab7eadaf854",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events",
+                "ab691dfe-b079-4ed6-98d9-1ab7eadaf854"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "my-events",
+          "id": "969912fb-cece-44ea-a097-56996a206939",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/my-events",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events",
+                "my-events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetEventByID",
+          "id": "1574a99c-e759-4d67-be16-e714e2411816",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWI1ZWFjYi0yYzFmLTQzYWYtOTlkNy0xYTk4ZmUyYmY1YzgiLCJlbWFpbCI6IkhlbGxvMkBtYWlsLnJ1IiwiaWF0IjoxNzcwNzkyNzQyLCJleHAiOjE3NzA4NzkxNDJ9.lATa5k2salQ85c7TG13FUfAnxFCNJdlZgmMFINrFnEQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/ab691dfe-b079-4ed6-98d9-1ab7eadaf854",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events",
+                "ab691dfe-b079-4ed6-98d9-1ab7eadaf854"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CancelEvent",
+          "id": "b1cdd265-e6f5-4b5a-94a1-7a8374743632",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWI1ZWFjYi0yYzFmLTQzYWYtOTlkNy0xYTk4ZmUyYmY1YzgiLCJlbWFpbCI6IkhlbGxvMkBtYWlsLnJ1IiwiaWF0IjoxNzcwNzkyNzQyLCJleHAiOjE3NzA4NzkxNDJ9.lATa5k2salQ85c7TG13FUfAnxFCNJdlZgmMFINrFnEQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Tech Meet\",\r\n    \"description\": \"A gathering of tech enthusiasts\",\r\n    \"date\": \"2023-10-01\",\r\n    \"location\": \"Convention Center\",\r\n    \"capacity\": 100,\r\n    \"price\": 0\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/ab691dfe-b079-4ed6-98d9-1ab7eadaf854/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "events",
+                "ab691dfe-b079-4ed6-98d9-1ab7eadaf854",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "5614fbca-4c07-4444-ba3a-7c1f61d3c7be",
+      "description": "After creating event, you need to publish it, to see it here.  \nIf Cancelled you will not see it here"
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "id": "ceb87fe3-20b3-4cc7-a7e3-008a9d575e84",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjA4ODViYy04ZGRmLTRjMDctOThhNS0wZjc4NWVhY2QzZGYiLCJlbWFpbCI6IkhlbGxvQG1haWwucnUiLCJpYXQiOjE3NzAwNjEzNzAsImV4cCI6MTc3MDE0Nzc3MH0.037z9I_YwoiDvqyhQPHJVuw11Rs7vHbjFS4YtUkZTr8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"userId\":\"120885bc-8ddf-4c07-98a5-0f785eacd3df\"\r\n   \"email\": \"notification@example.com\",\r\n   \"name\": \"hello1\",\r\n   \"password\": \"pass1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetProfielByToken",
+          "id": "2b324cab-3948-4c61-9325-d69eea449d4b",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWI1ZWFjYi0yYzFmLTQzYWYtOTlkNy0xYTk4ZmUyYmY1YzgiLCJlbWFpbCI6IkhlbGxvMkBtYWlsLnJ1IiwiaWF0IjoxNzcwNzkyNzQyLCJleHAiOjE3NzA4NzkxNDJ9.lATa5k2salQ85c7TG13FUfAnxFCNJdlZgmMFINrFnEQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"userId\":\"120885bc-8ddf-4c07-98a5-0f785eacd3df\"\r\n   \"email\": \"Hello2@mail.ru\",\r\n   \"name\": \"hello1\",\r\n   \"password\": \"pass1231312312\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "id": "1b1adb93-183a-40e5-8e5b-6c6e0e5ab650",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjA4ODViYy04ZGRmLTRjMDctOThhNS0wZjc4NWVhY2QzZGYiLCJlbWFpbCI6IkhlbGxvQG1haWwucnUiLCJpYXQiOjE3NzAwNjEzNzAsImV4cCI6MTc3MDE0Nzc3MH0.037z9I_YwoiDvqyhQPHJVuw11Rs7vHbjFS4YtUkZTr8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"userId\":\"120885bc-8ddf-4c07-98a5-0f785eacd3df\"\r\n   \"email\": \"notification@example.com\",\r\n   \"password\": \"pass1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "1f6773ca-7584-4f0f-b299-7d51eae93b34"
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Purchase",
+          "id": "c3a83578-cc77-4a18-9b33-7f1758e1ba4b",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"eventId\": \"f4e88c16-19da-4ce2-989f-93d0c39e8a4c\",\r\n    \"quantity\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tickets/purchase",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tickets",
+                "purchase"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My tickets",
+          "id": "c7cd4476-e63a-4b65-a1e9-a7293a6af195",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tickets/my-tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tickets",
+                "my-tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel",
+          "id": "106606b6-d0b6-49b7-800e-5c1b7919690a",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tickets/5a0876ee-6b9f-46ec-8caf-02e11228c658/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tickets",
+                "5a0876ee-6b9f-46ec-8caf-02e11228c658",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check-in Ticket",
+          "id": "c40beab1-1003-4dca-a676-58a27982bb4c",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ticketCode\": \"7000A0117D5B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tickets/check-in",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tickets",
+                "check-in"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Event tickets (OrganizerId)",
+          "id": "a1fe4778-d450-4fe0-9b7b-648473cea12b",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjljMDk4MS1lMzI5LTQwNjgtOTg2My04MDY3MjM1ZGIzOGMiLCJlbWFpbCI6IkhlbGxvM0BtYWlsLnJ1IiwiaWF0IjoxNzcxMDQ2MTQzLCJleHAiOjE3NzExMzI1NDN9.THbvNcnRqcOJ8FGTsNnZhQcilSCv9IRBUoHru2iMhXs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tickets/event/8cbc4622-1737-4aae-a2f0-d055da1668cb",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tickets",
+                "event",
+                "8cbc4622-1737-4aae-a2f0-d055da1668cb"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "8e5ac9cc-5c38-4507-a095-3b88aaf70ba5"
+    }
+  ]
+}
